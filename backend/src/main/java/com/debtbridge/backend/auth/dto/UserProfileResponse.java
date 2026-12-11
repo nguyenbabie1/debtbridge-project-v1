@@ -11,9 +11,14 @@ public record UserProfileResponse(
         String fullName,
         UserRole role,
         KycStatus kycStatus,
-        Long unverifiedDonatedTotal
+        Long unverifiedDonatedTotal,
+        String kycRejectionReason
 ) {
     public static UserProfileResponse from(User user) {
+        return from(user, null);
+    }
+
+    public static UserProfileResponse from(User user, String kycRejectionReason) {
         return new UserProfileResponse(
                 user.getId(),
                 user.getEmail(),
@@ -21,7 +26,8 @@ public record UserProfileResponse(
                 user.getFullName(),
                 user.getRole(),
                 user.getKycStatus(),
-                user.getUnverifiedDonatedTotal()
+                user.getUnverifiedDonatedTotal(),
+                kycRejectionReason
         );
     }
 }

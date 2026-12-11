@@ -2,15 +2,14 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AppLayout } from './components/AppLayout'
 import { ProtectedRoute } from './components/ProtectedRoute'
 import { AuthProvider, getDefaultRouteForRole, useAuth } from './contexts/AuthContext'
+import { AdminKycPage } from './pages/AdminKycPage'
+import { CreateCasePage } from './pages/CreateCasePage'
 import { HomePage } from './pages/HomePage'
+import { KycPage } from './pages/KycPage'
 import { LoginPage } from './pages/LoginPage'
+import { MyCasesPage } from './pages/MyCasesPage'
 import { ProfilePage } from './pages/ProfilePage'
 import { RegisterPage } from './pages/RegisterPage'
-import {
-  AdminPlaceholderPage,
-  CreateRequestPlaceholderPage,
-  KycPlaceholderPage,
-} from './pages/RolePlaceholderPages'
 
 function GuestOnlyRoute({ children }: { children: React.ReactNode }) {
   const { user, isAuthenticated, isLoading } = useAuth()
@@ -55,16 +54,24 @@ export function App() {
             <Route
               path="/kyc"
               element={
-                <ProtectedRoute allowedRoles={['DONOR', 'RECIPIENT']}>
-                  <KycPlaceholderPage />
+                <ProtectedRoute allowedRoles={['RECIPIENT', 'CHARITY_ORG']}>
+                  <KycPage />
                 </ProtectedRoute>
               }
             />
             <Route
               path="/requests/new"
               element={
-                <ProtectedRoute allowedRoles={['RECIPIENT']}>
-                  <CreateRequestPlaceholderPage />
+                <ProtectedRoute allowedRoles={['RECIPIENT', 'CHARITY_ORG']}>
+                  <CreateCasePage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/my-cases"
+              element={
+                <ProtectedRoute allowedRoles={['RECIPIENT', 'CHARITY_ORG']}>
+                  <MyCasesPage />
                 </ProtectedRoute>
               }
             />
@@ -72,7 +79,7 @@ export function App() {
               path="/admin"
               element={
                 <ProtectedRoute allowedRoles={['ADMIN']}>
-                  <AdminPlaceholderPage />
+                  <AdminKycPage />
                 </ProtectedRoute>
               }
             />

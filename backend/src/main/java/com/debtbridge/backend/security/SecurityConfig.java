@@ -74,6 +74,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/health").permitAll()
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
                         .requestMatchers("/api/recipient/**").hasRole("RECIPIENT")
+                        .requestMatchers("/api/charity/**").hasRole("CHARITY_ORG")
                         .requestMatchers("/api/donor/**").hasRole("DONOR")
                         .anyRequest().authenticated()
                 )

@@ -1,11 +1,12 @@
-import { ArrowRight, CheckCircle2, Lock, ShieldCheck, Wallet } from 'lucide-react'
+import { ArrowRight, CheckCircle2, FileCheck2, Handshake, ShieldCheck, UserCheck } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 
 const SAMPLE_CASES = [
   {
     id: 1,
-    category: 'Viện phí y tế',
+    category: 'Hoàn cảnh khó khăn',
+    badge: 'Đã xác minh KYC',
     title: 'Hỗ trợ chi phí phẫu thuật tim cho anh Nguyễn Văn A',
     location: 'Quận 7, TP.HCM',
     raised: 40_000_000,
@@ -14,7 +15,8 @@ const SAMPLE_CASES = [
   },
   {
     id: 2,
-    category: 'Nợ ngân hàng hợp pháp',
+    category: 'Trả nợ hợp pháp',
+    badge: 'Đã xác minh KYC',
     title: 'Chung tay giảm áp lực khoản vay nông nghiệp sau bão lũ',
     location: 'Hòa Vang, Đà Nẵng',
     raised: 24_500_000,
@@ -23,7 +25,8 @@ const SAMPLE_CASES = [
   },
   {
     id: 3,
-    category: 'Học phí sinh viên',
+    category: 'Tổ chức bảo lãnh',
+    badge: 'Tổ chức đã xác minh',
     title: 'Hỗ trợ học phí học kỳ cuối ngành Điều dưỡng',
     location: 'Cầu Giấy, Hà Nội',
     raised: 12_000_000,
@@ -46,15 +49,15 @@ export function HomePage() {
         <div className="relative z-10 max-w-2xl space-y-4">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-500/40 bg-brand-600/20 px-3 py-1 text-xs font-semibold text-brand-200">
             <ShieldCheck className="h-3.5 w-3.5" />
-            Xác minh danh tính 2 chiều (KYC) · Sao kê công khai 100%
+            Mô hình 4 trụ cột · Không cầm tiền trung gian · Không áp hạn mức
           </span>
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-            Kết nối minh bạch — Chung tay gỡ khó
+            Xác minh — Xác nhận — Liên hệ — Minh bạch
           </h1>
           <p className="text-sm leading-relaxed text-slate-300 sm:text-base">
-            DebtBridge kết nối cộng đồng mạnh thường quân với những cá nhân đang gặp áp lực khoản nợ
-            hợp pháp hoặc hoàn cảnh khó khăn đột xuất. Mọi hồ sơ đều qua thẩm định chứng từ gốc và
-            đối chiếu chủ tài khoản ngân hàng.
+            DebtBridge thẩm định danh tính &amp; chứng từ gốc, kết nối trực tiếp Người giúp đỡ với
+            Người cần giúp đỡ hoặc Tổ chức thiện nguyện để gặp trực tiếp làm giấy tờ hay đóng thẳng
+            cho bệnh viện, trường học, ngân hàng — rồi công khai biên bản/biên lai minh bạch.
           </p>
 
           <div className="flex flex-wrap gap-3 pt-2">
@@ -87,51 +90,60 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 3 Trust Pillars */}
-      <section className="grid gap-4 sm:grid-cols-3">
+      {/* 4 Pillars */}
+      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="rounded-2xl border border-slate-200 bg-surface p-5 shadow-xs">
+          <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
+            <UserCheck className="h-5 w-5" />
+          </div>
+          <h2 className="text-base font-semibold text-navy-900">1. Xác minh (KYC)</h2>
+          <p className="mt-1 text-sm text-slate-600">
+            Xác thực CCCD + ảnh chân dung với cá nhân và giấy phép/giấy giới thiệu với Tổ chức thiện
+            nguyện trước khi đăng hồ sơ.
+          </p>
+        </div>
+
         <div className="rounded-2xl border border-slate-200 bg-surface p-5 shadow-xs">
           <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
             <ShieldCheck className="h-5 w-5" />
           </div>
-          <h2 className="text-base font-semibold text-navy-900">KYC 2 chiều chống mạo danh</h2>
+          <h2 className="text-base font-semibold text-navy-900">2. Xác nhận hồ sơ</h2>
           <p className="mt-1 text-sm text-slate-600">
-            Băm SHA-256 số CCCD chống tạo nhiều tài khoản; đối chiếu khớp tên CCCD với chủ tài khoản
-            ngân hàng.
+            Kiểm duyệt viên thẩm định mức tiền, lý do nợ/hoàn cảnh và chứng từ gốc, lọc gian lận
+            trước khi công khai.
           </p>
         </div>
 
         <div className="rounded-2xl border border-slate-200 bg-surface p-5 shadow-xs">
           <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
-            <Wallet className="h-5 w-5" />
+            <Handshake className="h-5 w-5" />
           </div>
-          <h2 className="text-base font-semibold text-navy-900">Đóng góp linh hoạt ≤ 10 triệu</h2>
+          <h2 className="text-base font-semibold text-navy-900">3. Liên hệ trực tiếp</h2>
           <p className="mt-1 text-sm text-slate-600">
-            Mạnh thường quân có thể hỗ trợ ngay dưới ngưỡng 10.000.000 đ; vượt ngưỡng hệ thống tự
-            hướng dẫn KYC phòng chống rửa tiền.
+            Không cầm tiền, không hạn mức. Admin xác nhận chống spam rồi mở thông tin kết nối gặp
+            trực tiếp hoặc đóng thẳng tổ chức.
           </p>
         </div>
 
         <div className="rounded-2xl border border-slate-200 bg-surface p-5 shadow-xs">
           <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
-            <Lock className="h-5 w-5" />
+            <FileCheck2 className="h-5 w-5" />
           </div>
-          <h2 className="text-base font-semibold text-navy-900">Bảo vệ dữ liệu & Sao kê mở</h2>
+          <h2 className="text-base font-semibold text-navy-900">4. Minh bạch biên bản</h2>
           <p className="mt-1 text-sm text-slate-600">
-            Ảnh giấy tờ lưu kho riêng tư chỉ kiểm duyệt viên xem qua link tạm 10 phút; dòng tiền hỗ
-            trợ công khai theo thời gian thực.
+            Tải ảnh biên bản ký tay / biên lai chuyển thẳng; Admin đối chiếu để cộng tiến độ công
+            khai cho cộng đồng.
           </p>
         </div>
       </section>
 
       {/* Preview Discovery Grid (Mock UI ready for F05 API) */}
       <section className="space-y-4">
-        <div className="flex flex-wrap items-end justify-between gap-2">
-          <div>
-            <h2 className="text-xl font-bold text-navy-900">Hồ sơ kêu gọi tiêu biểu</h2>
-            <p className="text-sm text-slate-600">
-              Dữ liệu mẫu minh họa giao diện — sẽ kết nối API khám phá hồ sơ ở Task F05.
-            </p>
-          </div>
+        <div>
+          <h2 className="text-xl font-bold text-navy-900">Hồ sơ đã xác nhận tiêu biểu</h2>
+          <p className="text-sm text-slate-600">
+            Dữ liệu mẫu minh họa giao diện — sẽ kết nối API khám phá hồ sơ ở Task F05.
+          </p>
         </div>
 
         <div className="grid gap-5 md:grid-cols-3">
@@ -146,7 +158,7 @@ export function HomePage() {
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1 rounded-full border border-brand-200 bg-brand-50 px-2.5 py-0.5 text-xs font-semibold text-brand-800">
                       <CheckCircle2 className="h-3.5 w-3.5" />
-                      Đã xác minh KYC
+                      {item.badge}
                     </span>
                     <span className="text-xs font-medium text-slate-500">{item.category}</span>
                   </div>
@@ -174,7 +186,7 @@ export function HomePage() {
                   </div>
                   <div className="flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-slate-500">
                     <span>Còn {item.daysLeft} ngày</span>
-                    <span className="font-semibold text-brand-700">Sao kê công khai →</span>
+                    <span className="font-semibold text-brand-700">Liên hệ hỗ trợ →</span>
                   </div>
                 </div>
               </article>

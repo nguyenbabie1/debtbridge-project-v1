@@ -1,4 +1,13 @@
-import { AlertCircle, Eye, EyeOff, HandHeart, HeartHandshake, Loader2, UserPlus } from 'lucide-react'
+import {
+  AlertCircle,
+  Building2,
+  Eye,
+  EyeOff,
+  HandHeart,
+  HeartHandshake,
+  Loader2,
+  UserPlus,
+} from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { getDefaultRouteForRole, useAuth } from '../contexts/AuthContext'
@@ -8,7 +17,7 @@ export function RegisterPage() {
   const { register } = useAuth()
   const navigate = useNavigate()
 
-  const [role, setRole] = useState<'DONOR' | 'RECIPIENT'>('DONOR')
+  const [role, setRole] = useState<'DONOR' | 'RECIPIENT' | 'CHARITY_ORG'>('DONOR')
   const [fullName, setFullName] = useState('')
   const [email, setEmail] = useState('')
   const [phone, setPhone] = useState('')
@@ -43,12 +52,12 @@ export function RegisterPage() {
   }
 
   return (
-    <div className="mx-auto max-w-lg py-4">
+    <div className="mx-auto max-w-2xl py-4">
       <div className="rounded-2xl border border-slate-200 bg-surface p-6 shadow-sm sm:p-8">
         <div className="mb-6 text-center">
           <h1 className="text-2xl font-bold text-navy-900">Tạo tài khoản DebtBridge</h1>
           <p className="mt-1 text-sm text-slate-600">
-            Chọn vai trò phù hợp để hệ thống áp dụng đúng quy trình xác minh KYC 2 chiều.
+            Chọn đúng vai trò theo mô hình 4 trụ cột: Xác minh – Xác nhận – Liên hệ – Minh bạch.
           </p>
         </div>
 
@@ -60,10 +69,10 @@ export function RegisterPage() {
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-          {/* Role selector cards */}
+          {/* 3 Public Role Selector Cards */}
           <div>
             <span className="mb-2 block text-sm font-medium text-navy-900">Vai trò của bạn</span>
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid gap-3 sm:grid-cols-3">
               <button
                 type="button"
                 onClick={() => setRole('DONOR')}
@@ -73,12 +82,13 @@ export function RegisterPage() {
                     : 'border-slate-200 bg-white hover:border-slate-300'
                 }`}
               >
-                <div className="mb-1.5 flex items-center gap-2 font-semibold text-navy-900">
-                  <HeartHandshake className="h-4 w-4 text-brand-600" />
-                  <span className="text-sm">Người giúp đỡ (Donor)</span>
+                <div className="mb-1.5 flex items-center gap-1.5 font-semibold text-navy-900">
+                  <HeartHandshake className="h-4 w-4 text-brand-600 shrink-0" />
+                  <span className="text-sm">Người giúp đỡ</span>
                 </div>
                 <p className="text-xs leading-relaxed text-slate-600">
-                  Đóng góp ngay ≤ 10 triệu đ; vượt ngưỡng chỉ cần xác minh KYC 1 lần.
+                  Không cần KYC, không hạn mức. Gửi yêu cầu liên hệ trực tiếp hoặc đóng thẳng tổ
+                  chức.
                 </p>
               </button>
 
@@ -91,12 +101,30 @@ export function RegisterPage() {
                     : 'border-slate-200 bg-white hover:border-slate-300'
                 }`}
               >
-                <div className="mb-1.5 flex items-center gap-2 font-semibold text-navy-900">
-                  <HandHeart className="h-4 w-4 text-brand-600" />
-                  <span className="text-sm">Người cần giúp đỡ</span>
+                <div className="mb-1.5 flex items-center gap-1.5 font-semibold text-navy-900">
+                  <HandHeart className="h-4 w-4 text-brand-600 shrink-0" />
+                  <span className="text-sm">Người cần giúp</span>
                 </div>
                 <p className="text-xs leading-relaxed text-slate-600">
-                  Cần hoàn tất xác minh KYC trước khi mở khóa tạo hồ sơ kêu gọi hỗ trợ.
+                  Bắt buộc xác minh KYC cá nhân (CCCD + ảnh chân dung) trước khi đăng hồ sơ.
+                </p>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setRole('CHARITY_ORG')}
+                className={`flex flex-col items-start rounded-xl border p-3.5 text-left transition-all cursor-pointer ${
+                  role === 'CHARITY_ORG'
+                    ? 'border-brand-600 bg-brand-50/70 ring-2 ring-brand-100'
+                    : 'border-slate-200 bg-white hover:border-slate-300'
+                }`}
+              >
+                <div className="mb-1.5 flex items-center gap-1.5 font-semibold text-navy-900">
+                  <Building2 className="h-4 w-4 text-brand-600 shrink-0" />
+                  <span className="text-sm">Tổ chức thiện nguyện</span>
+                </div>
+                <p className="text-xs leading-relaxed text-slate-600">
+                  Xác minh giấy phép tổ chức để đăng bảo lãnh hồ sơ và hỗ trợ cộng đồng.
                 </p>
               </button>
             </div>
@@ -104,7 +132,7 @@ export function RegisterPage() {
 
           <div>
             <label htmlFor="reg-fullname" className="mb-1.5 block text-sm font-medium text-navy-900">
-              Họ và tên
+              {role === 'CHARITY_ORG' ? 'Họ tên người đại diện tổ chức' : 'Họ và tên'}
             </label>
             <input
               id="reg-fullname"

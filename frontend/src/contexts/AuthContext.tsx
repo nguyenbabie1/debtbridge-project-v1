@@ -19,6 +19,7 @@ export function getDefaultRouteForRole(role: UserRole): string {
     case 'ADMIN':
       return '/admin'
     case 'RECIPIENT':
+    case 'CHARITY_ORG':
       return '/profile'
     case 'DONOR':
     default:

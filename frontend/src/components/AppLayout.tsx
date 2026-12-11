@@ -1,5 +1,6 @@
 import {
   FilePlus2,
+  FolderOpen,
   HeartHandshake,
   LayoutDashboard,
   LogOut,
@@ -31,11 +32,22 @@ export function AppLayout({ children }: { children: ReactNode }) {
   ]
 
   if (isAuthenticated && user) {
-    if (user.role === 'RECIPIENT') {
-      navItems.push({ to: '/requests/new', label: 'Tạo hồ sơ hỗ trợ', icon: FilePlus2 })
-    }
-    if (user.role === 'DONOR' || user.role === 'RECIPIENT') {
-      navItems.push({ to: '/kyc', label: 'Xác minh KYC', icon: ShieldCheck })
+    if (user.role === 'RECIPIENT' || user.role === 'CHARITY_ORG') {
+      navItems.push({
+        to: '/requests/new',
+        label: user.role === 'CHARITY_ORG' ? 'Đăng hồ sơ bảo lãnh' : 'Tạo hồ sơ hỗ trợ',
+        icon: FilePlus2,
+      })
+      navItems.push({
+        to: '/my-cases',
+        label: 'Hồ sơ đã đăng',
+        icon: FolderOpen,
+      })
+      navItems.push({
+        to: '/kyc',
+        label: user.role === 'CHARITY_ORG' ? 'Xác minh Tổ chức' : 'Xác minh KYC',
+        icon: ShieldCheck,
+      })
     }
     if (user.role === 'ADMIN') {
       navItems.push({ to: '/admin', label: 'Cổng Kiểm duyệt', icon: LayoutDashboard })
@@ -66,7 +78,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
                 DebtBridge
               </span>
               <span className="hidden text-[11px] font-medium text-slate-500 sm:block">
-                Kết nối minh bạch · 100% KYC
+                Xác minh · Xác nhận · Liên hệ · Minh bạch
               </span>
             </div>
           </Link>
@@ -96,7 +108,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
           <div className="hidden items-center gap-3 md:flex">
             {isAuthenticated && user ? (
               <>
-                {user.role !== 'ADMIN' && (
+                {(user.role === 'RECIPIENT' || user.role === 'CHARITY_ORG') && (
                   <Link
                     to="/kyc"
                     title="Xem hoặc nộp hồ sơ xác minh danh tính KYC"
@@ -160,7 +172,9 @@ export function AppLayout({ children }: { children: ReactNode }) {
                 </div>
                 <div className="flex flex-wrap items-center gap-1.5">
                   <RoleBadge role={user.role} />
-                  {user.role !== 'ADMIN' && <KycStatusBadge status={user.kycStatus} compact />}
+                  {(user.role === 'RECIPIENT' || user.role === 'CHARITY_ORG') && (
+                    <KycStatusBadge status={user.kycStatus} compact />
+                  )}
                 </div>
               </div>
             )}
@@ -235,9 +249,11 @@ export function AppLayout({ children }: { children: ReactNode }) {
               >
                 {user.role === 'ADMIN'
                   ? 'Quản trị hệ thống'
-                  : user.role === 'RECIPIENT'
-                    ? 'Không gian Người nhận'
-                    : 'Không gian Mạnh thường quân'}
+                  : user.role === 'CHARITY_ORG'
+                    ? 'Không gian Tổ chức thiện nguyện'
+                    : user.role === 'RECIPIENT'
+                      ? 'Không gian Người cần giúp đỡ'
+                      : 'Không gian Người giúp đỡ'}
               </p>
               <p
                 className={`mb-4 truncate text-sm font-semibold ${

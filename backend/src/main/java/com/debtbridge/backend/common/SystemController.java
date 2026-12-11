@@ -35,4 +35,10 @@ public class SystemController {
     public Map<String, Object> donorPing(@AuthenticationPrincipal UserPrincipal principal) {
         return Map.of("role", principal.getRole().name(), "kycStatus", principal.getKycStatus().name());
     }
+
+    @GetMapping("/charity/ping")
+    @PreAuthorize("hasRole('CHARITY_ORG')")
+    public Map<String, Object> charityPing(@AuthenticationPrincipal UserPrincipal principal) {
+        return Map.of("role", principal.getRole().name(), "kycStatus", principal.getKycStatus().name());
+    }
 }

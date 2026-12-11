@@ -170,9 +170,10 @@ class AuthIntegrationTest {
 
     @Test
     void login_refresh_me_andRoleGuardsWorkForAllThreeRoles() throws Exception {
-        // 1. Register DONOR and RECIPIENT
+        // 1. Register DONOR, RECIPIENT, and CHARITY_ORG
         String donorToken = registerAndGetAccessToken("donor.rbac@example.com", "0911000001", "DONOR");
         String recipientToken = registerAndGetAccessToken("recipient.rbac@example.com", "0911000002", "RECIPIENT");
+        String charityToken = registerAndGetAccessToken("charity.rbac@example.com", "0911000004", "CHARITY_ORG");
 
         // 2. Seed ADMIN directly in DB & login via API
         User admin = userRepository.save(User.builder()
@@ -244,6 +245,13 @@ class AuthIntegrationTest {
         mockMvc.perform(get("/api/admin/ping").header("Authorization", "Bearer " + adminToken))
                 .andExpect(status().isOk());
         mockMvc.perform(get("/api/donor/ping").header("Authorization", "Bearer " + adminToken))
+                .andExpect(status().isForbidden());
+
+        mockMvc.perform(get("/api/charity/ping").header("Authorization", "Bearer " + charityToken))
+                .andExpect(status().isOk());
+        mockMvc.perform(get("/api/admin/ping").header("Authorization", "Bearer " + charityToken))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(get("/api/charity/ping").header("Authorization", "Bearer " + donorToken))
                 .andExpect(status().isForbidden());
     }
 

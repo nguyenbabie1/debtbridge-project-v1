@@ -6,6 +6,8 @@ import com.debtbridge.backend.auth.dto.RefreshRequest;
 import com.debtbridge.backend.auth.dto.RegisterRequest;
 import com.debtbridge.backend.auth.dto.UserProfileResponse;
 import com.debtbridge.backend.common.ApiException;
+import com.debtbridge.backend.kyc.KycVerification;
+import com.debtbridge.backend.kyc.KycVerificationRepository;
 import com.debtbridge.backend.security.JwtService;
 import com.debtbridge.backend.user.KycStatus;
 import com.debtbridge.backend.user.User;
@@ -34,6 +36,7 @@ public class AuthService {
             "$2a$12$C6UzMDM.H6dfI/f/IKcEeO9C7wP6rC0m8qQ4gL8z1p5r4Q0Z4V1mK";
 
     private final UserRepository userRepository;
+    private final KycVerificationRepository kycVerificationRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
 
@@ -51,13 +54,15 @@ public class AuthService {
             );
         }
 
-        // Strict allow-list for self-registration roles
+        // Strict allow-list for self-registration roles (3 public roles; ADMIN is internal only)
         UserRole requestedRole = request.role() == null ? UserRole.DONOR : request.role();
-        if (requestedRole != UserRole.DONOR && requestedRole != UserRole.RECIPIENT) {
+        if (requestedRole != UserRole.DONOR
+                && requestedRole != UserRole.RECIPIENT
+                && requestedRole != UserRole.CHARITY_ORG) {
             throw new ApiException(
                     HttpStatus.FORBIDDEN,
                     "FORBIDDEN_ROLE",
-                    "Chỉ được phép đăng ký với vai trò Người giúp đỡ (DONOR) hoặc Người cần giúp đỡ (RECIPIENT)."
+                    "Chỉ được phép đăng ký với vai trò Người giúp đỡ (DONOR), Người cần giúp đỡ (RECIPIENT) hoặc Tổ chức thiện nguyện (CHARITY_ORG)."
             );
         }
 
@@ -150,7 +155,13 @@ public class AuthService {
                         "USER_NOT_FOUND",
                         "Không tìm thấy thông tin tài khoản."
                 ));
-        return UserProfileResponse.from(user);
+        String rejectionReason = null;
+        if (user.getKycStatus() == KycStatus.REJECTED) {
+            rejectionReason = kycVerificationRepository.findTopByUserIdOrderByCreatedAtDesc(userId)
+                    .map(KycVerification::getRejectionReason)
+                    .orElse(null);
+        }
+        return UserProfileResponse.from(user, rejectionReason);
     }
 
     private AuthResponse issueTokens(User user) {

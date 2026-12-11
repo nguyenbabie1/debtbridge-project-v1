@@ -1,4 +1,4 @@
-export type UserRole = 'RECIPIENT' | 'DONOR' | 'ADMIN'
+export type UserRole = 'RECIPIENT' | 'CHARITY_ORG' | 'DONOR' | 'ADMIN'
 
 export type KycStatus = 'UNVERIFIED' | 'PENDING' | 'APPROVED' | 'REJECTED'
 
@@ -26,7 +26,7 @@ export interface RegisterPayload {
   phone: string
   password: string
   fullName: string
-  role: 'DONOR' | 'RECIPIENT'
+  role: 'DONOR' | 'RECIPIENT' | 'CHARITY_ORG'
 }
 
 export interface LoginPayload {
